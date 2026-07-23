@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escuela de Acordeón Mario Torres</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Carga de estilos de Leaflet para el mapa interactivo -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="header">
+    <div class="header-top">
+      <!-- Logo a la izquierda -->
+      <section class="logo-section">
+        <article class="logo-article">
+          <h1>
+            <img src="escuela acordeon.png" alt="Escuela de Acordeón Mario Torres">
+          </h1>
+        </article>
+      </section>
+
+      <!-- Redes sociales a la derecha -->
+      <aside class="social-aside">
+        <article class="social-article">
+          <p>
+            <img src="facebook.png" alt="Redes Sociales">
+            <img src="google.ong.png" alt="Redes Sociales">
+            <img src="gmail.png" alt="Redes Sociales">
+            <img src="youtube.png" alt="Redes Sociales">
+          </p>
+        </article>
+      </aside>
+    </div>
+
+    <!-- Menú de navegación -->
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#">CLASES</a></li>
+        <li><a href="#">ESCUELA</a></li>
+        <li><a href="#">VENTA DE ACORDEONES</a></li>
+        <li><a href="#">CONTACTO</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- SLIDER BANNER -->
+  <div id="slider">
+    <!-- Espacio reservado para el slider principal -->
+  </div>
+
+  <!-- SECCIÓN CLASES (Bloque café/dorado) -->
+  <section class="clases-section">
+    <div>
+      <img src="alfredo.jpg" alt="Profesor tocando acordeón">
+    </div>
+
+    <article class="clases-article">
+      <h2>CLASES DE ACORDEÓN</h2>
+      <p>
+        Fundada en 1971 por Mario Torres, delegado de la Asociación Española de Acordeón en Madrid...
+      </p>
+    </article>
+  </section>
+
+  <!-- SECCIÓN CONTACTO (Bloque oscuro) -->
+  <section class="contacto-section">
+    <aside class="contacto-aside">
+      <h2>CONTACTO</h2>
+      <article class="info-contacto">
+        <p><strong>C/ Ventura de la Vega, 11 - 1º | 28014 - Madrid</strong></p>
+        <p>Tlf. 609 17 15 22</p>
+      </article>
+
+      <article class="texto-adicional">
+        <p>
+          Adaptaciones pedagógicas si fuera necesario...
+        </p>
+      </article>
+    </aside>
+  </section>
+
+  <!-- SECCIÓN DE VIDEOS Y RADIO -->
+  <section class="videos-section">
+
+    <!-- Video 1: Local -->
+    <article class="video-item">
+      <h2>Demostración Local</h2>
+      <video controls poster="unshow mas.jpg">
+        <source src="Un Show Mas-El Avestruz Con El Bat- - (240p).mp4" type="video/mp4">
+        <source src="Un Show Mas-El Avestruz Con El Bat- - (240p).mp4" type="video/webm">
+        Tu navegador no soporta el reproductor de video HTML5.
+      </video>
+    </article>
+
+    <!-- Video 2: YouTube -->
+    <article class="video-item">
+      <h2>Si No Peleamos - Enaldo Barrera</h2>
+      <div class="contenedor-youtube">
+        <iframe 
+          src="https://www.youtube.com/embed/JTCCamMAuFo" 
+          title="Si No Peleamos - Enaldo Barrera" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+    </article>
+
+    <!-- Emisora Vallenata en Vivo (Compatible con Edge, Chrome, Firefox) -->
+    <article class="radio-item">
+      <h2>Emisora Vallenata en Vivo</h2>
+      <p>Escucha la transmisión en vivo</p>
+      
+      <div style="max-width: 400px; margin: 15px auto; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+        <iframe 
+          id="emisora-iframe"
+          src="https://zeno.fm/player/la-vallenata-radio" 
+          width="100%" 
+          height="180" 
+          frameborder="0" 
+          scrolling="no" 
+          allow="autoplay; encrypted-media; media-playback-user-gesture">
+        </iframe>
+      </div>
+    </article>
+
+    <article class="audio-item">
+      <h2>Audio Local</h2>
+      <audio controls>
+        <source src="J Balvin, Bad Bunny - LA CANCIÓN (Audio).mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+      </audio>
+    </article>
+  </section>
+
+  <!-- SECCIÓN DE GEOLOCALIZACIÓN Y MAPA -->
+  <section class="geo-section" style="max-width: 900px; margin: 30px auto; padding: 20px; text-align: center; background: #f9f9f9; border-radius: 8px;">
+    <h2>Ubicación de la Escuela</h2>
+    <p>C/ Ventura de la Vega, 11 - Madrid</p>
+    
+    <!-- Mapa donde se muestra la dirección de la escuela -->
+    <div id="mapa" style="width: 100%; height: 350px; margin: 15px 0; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);"></div>
+
+    <!-- Botón para obtener la ubicación actual del usuario -->
+    <button id="btn-mi-ubicacion" style="padding: 10px 20px; font-size: 15px; font-weight: bold; background: #b8860b; color: white; border: none; border-radius: 5px; cursor: pointer;">
+      📍 Obtener mi ubicación actual
+    </button>
+    <p id="texto-ubicacion" style="margin-top: 10px; font-weight: bold; color: #333;"></p>
+  </section>
+
+  <!-- SCRIPT DE CONTROL DE RADIO -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const iframe = document.getElementById('emisora-iframe');
+
+      // Función para activar el reproductor al primer clic o toque en Edge
+      const iniciarAudioAlClic = () => {
+        if (iframe) {
+          // Forzar recarga con parámetro de reproducción activa
+          iframe.src = "https://zeno.fm/player/la-vallenata-radio?autoplay=1";
+        }
+        window.removeEventListener('click', iniciarAudioAlClic);
+        window.removeEventListener('touchstart', iniciarAudioAlClic);
+      };
+
+      window.addEventListener('click', iniciarAudioAlClic);
+      window.addEventListener('touchstart', iniciarAudioAlClic);
+    });
+  </script>
+
+  <!-- SCRIPT DE MAPA Y GEOLOCALIZACIÓN DE NAVEGADOR -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Coordenadas de la escuela (Ventura de la Vega 11, Madrid)
+    const latEscuela = 40.41505;
+    const lngEscuela = -3.69903;
+
+    // Inicializar el mapa centrado en la escuela
+    const map = L.map('mapa').setView([latEscuela, lngEscuela], 15);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Marcador fijo de la escuela
+    L.marker([latEscuela, lngEscuela]).addTo(map)
+      .bindPopup('<b>Escuela de Acordeón Mario Torres</b><br>C/ Ventura de la Vega, 11')
+      .openPopup();
+
+    // Geolocalización del navegador del usuario
+    document.getElementById('btn-mi-ubicacion').addEventListener('click', () => {
+      const texto = document.getElementById('texto-ubicacion');
+
+      if ('geolocation' in navigator) {
+        texto.textContent = "Obteniendo tu ubicación...";
+
+        navigator.geolocation.getCurrentPosition(
+          (posicion) => {
+            const latUser = posicion.coords.latitude;
+            const lngUser = posicion.coords.longitude;
+
+            texto.innerHTML = `Tu posición actual: Latitud <strong>${latUser.toFixed(5)}</strong>, Longitud <strong>${lngUser.toFixed(5)}</strong>`;
+
+            // Marcar la posición del usuario en el mapa
+            const userMarker = L.marker([latUser, lngUser]).addTo(map)
+              .bindPopup('<b>¡Estás aquí!</b>')
+              .openPopup();
+
+            // Centrar mapa incluyendo ambos puntos
+            const bounds = L.latLngBounds([[latEscuela, lngEscuela], [latUser, lngUser]]);
+            map.fitBounds(bounds, { padding: [50, 50] });
+          },
+          (error) => {
+            texto.textContent = "No se pudo obtener tu ubicación (permiso denegado o error de señal).";
+          }
+        );
+      } else {
+        texto.textContent = "Tu navegador no soporta la API de Geolocalización.";
+      }
+    });
+  </script>
+
+</body>
+</html>

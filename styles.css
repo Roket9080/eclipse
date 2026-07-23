@@ -1,0 +1,240 @@
+/* Reseteo global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+/* ========================================================
+   HEADER
+   ======================================================== */
+/* ========================================================
+   HEADER (Acomodado y Centrado)
+   ======================================================== */
+.header {
+  background-color: #ffffff;
+  border-bottom: 2px solid #ccc;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between; /* Logo a la izq, redes a la der */
+  align-items: center;            /* Centra verticalmente logo y redes */
+  padding: 15px 40px;             /* Relleno equilibrado alrededor */
+}
+
+/* Control del tamaño del Logo */
+.logo-article h1 {
+  display: flex;
+  align-items: center;
+}
+
+.logo-article h1 img {
+  height: 80px; /* Tamaño fijo moderado para evitar un header gigantesco */
+  width: auto;
+  display: block;
+}
+
+/* Control del tamaño de las Redes Sociales del Header */
+.social-article p {
+  display: flex;
+  align-items: center;
+}
+
+.social-article img {
+  height: 35px; /* Ajusta la altura de los iconos a algo proporcional */
+  width: auto;
+  display: block;
+}
+
+/* Menú de navegación */
+.main-nav {
+  background-color: #222222;
+}
+
+.main-nav ul {
+  display: flex;
+  justify-content: flex-end; /* Alinea los ítems a la derecha */
+  list-style: none;
+  padding: 10px 40px;
+}
+
+.main-nav li {
+  margin-left: 20px;
+}
+
+.main-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+/* ========================================================
+   SLIDER
+   ======================================================== */
+#slider {
+  width: 100%;
+  height: 250px;
+  background-color: #e0e0e0;
+  border-bottom: 1px solid #ccc;
+}
+
+/* ========================================================
+   SECCIÓN CLASES (Bloque Dorado)
+   ======================================================== */
+.clases-section {
+  background-color: #b8860b; /* Color mostaza / café */
+  padding: 30px 40px;
+  display: flex;
+  align-items: center;
+  gap: 30px; /* Espacio entre la foto y el texto */
+  color: #ffffff;
+}
+
+.clases-section img {
+  width: 280px;
+  border: 3px solid #ffffff;
+}
+
+.clases-article h2 {
+  font-size: 1.5em;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 5px;
+}
+
+.clases-article p {
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+
+/* ========================================================
+   SECCIÓN CONTACTO (Bloque Oscuro)
+   ======================================================== */
+.contacto-section {
+  background-color: #2f3e46; /* Color gris oscuro/azulado */
+  padding: 30px 40px;
+  color: #ffffff;
+}
+
+.contacto-aside h2 {
+  font-size: 1.4em;
+  margin-bottom: 15px;
+}
+
+.info-contacto {
+  border: 1px dashed #ffffff;
+  padding: 15px;
+  margin-bottom: 20px;
+  max-width: 500px;
+}
+
+.texto-adicional p {
+  font-size: 0.85em;
+  line-height: 1.5;
+  color: #dcdcdc;
+}
+/* ========================================================
+   SECCIÓN VIDEOS (Ajustes de visibilidad y tamaño)
+   ======================================================== */
+.videos-section {
+  background-color: #1a1a1a;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.video-item {
+  width: 100%;
+  max-width: 800px; /* Tamaño máximo para los videos */
+  color: #ffffff;
+  text-align: center;
+}
+
+.video-item h2 {
+  font-size: 1.3em;
+  margin-bottom: 15px;
+}
+
+/* 1. Estilo para el video local (<video>) */
+.video-item video {
+  width: 100%;
+  height: auto;
+  max-height: 450px;
+  background-color: #000000;
+  border-radius: 6px;
+  display: block;
+}
+
+/* 2. Estilo responsive para el iframe de YouTube (CRÍTICO) */
+.contenedor-youtube {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* le da la proporción 16:9 al video para que no mida 0px */
+  height: 0;
+  overflow: hidden;
+  background-color: #000000;
+  border-radius: 6px;
+}
+
+.contenedor-youtube iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ========================================================
+   FOOTER
+   ======================================================== */
+.footer {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between; /* Texto a la izq, redes a la der */
+  align-items: center;
+}
+
+.creditos p {
+  font-size: 0.8em;
+}
+
+/* ========================================================
+   SECCIÓN RADIO / EMISORA
+   ======================================================== */
+.radio-section {
+  background-color: #222222;
+  padding: 30px 20px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.radio-item h2 {
+  font-size: 1.4em;
+  margin-bottom: 8px;
+  color: #b8860b; /* Tono dorado/café de la escuela */
+}
+
+.radio-item p {
+  font-size: 0.9em;
+  margin-bottom: 15px;
+  color: #ccc;
+}
+
+.radio-item audio {
+  width: 100%;
+  max-width: 400px; /* Ancho cómodo para el reproductor */
+  outline: none;
+}
