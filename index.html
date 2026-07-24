@@ -41,6 +41,7 @@
         <li><a href="#">CLASES</a></li>
         <li><a href="#">ESCUELA</a></li>
         <li><a href="#">VENTA DE ACORDEONES</a></li>
+        <li><a href="#">JUEGOS</a></li>
         <li><a href="#">CONTACTO</a></li>
       </ul>
     </nav>
@@ -109,7 +110,7 @@
       </div>
     </article>
 
-    <!-- Emisora Vallenata en Vivo (Compatible con Edge, Chrome, Firefox) -->
+    <!-- Emisora Vallenata en Vivo -->
     <article class="radio-item">
       <h2>Emisora Vallenata en Vivo</h2>
       <p>Escucha la transmisión en vivo</p>
@@ -136,6 +137,40 @@
     </article>
   </section>
 
+  <!-- SECCIONES DE JUEGOS -->
+
+  <!-- 1. JUEGO HECHO POR CÓDIGO (JavaScript Nativo) -->
+  <section class="juego-codigo-section" style="max-width: 900px; margin: 30px auto; padding: 25px; text-align: center; background: #fff8dc; border: 2px solid #b8860b; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+    <h2>🎮 Juego 1: Adivina la Nota Musical Oculta</h2>
+    <p>El profesor ha afinado el acordeón en un número del 1 al 10. ¡Intenta adivinarlo!</p>
+
+    <div style="margin: 20px 0;">
+      <input type="number" id="input-numero" min="1" max="10" placeholder="Ingresa un nro (1-10)" style="padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #ccc; width: 180px; text-align: center;">
+      <button id="btn-probar" style="padding: 10px 20px; font-size: 16px; font-weight: bold; background: #b8860b; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;">Probar Suerte 🪗</button>
+    </div>
+
+    <p id="mensaje-juego" style="font-size: 18px; font-weight: bold; color: #333; min-height: 25px;"></p>
+    <button id="btn-reiniciar-juego" style="display: none; margin: 10px auto; padding: 8px 16px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">Jugar de nuevo</button>
+  </section>
+
+ <!-- 2. JUEGO AGREGADO POR LINK (Geometrical Dash) -->
+  <section class="juego-link-section" style="max-width: 900px; margin: 30px auto; padding: 25px; text-align: center; background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+    <h2>🕹️ Juego 2: Geometrical Dash</h2>
+    <p style="margin-bottom: 15px; color: #555;">Haz clic en la pantalla y presiona la barra espaciadora o el ratón para saltar:</p>
+
+    <div style="position: relative; width: 100%; height: 500px; border-radius: 8px; overflow: hidden; border: 2px solid #ccc; background: #000;">
+      <iframe 
+        src="https://html5.gamedistribution.com/f0c59800df06443c97db3c6742940263/" 
+        width="100%" 
+        height="100%" 
+        frameborder="0" 
+        scrolling="no" 
+        allow="autoplay; fullscreen" 
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
   <!-- SECCIÓN DE GEOLOCALIZACIÓN Y MAPA -->
   <section class="geo-section" style="max-width: 900px; margin: 30px auto; padding: 20px; text-align: center; background: #f9f9f9; border-radius: 8px;">
     <h2>Ubicación de la Escuela</h2>
@@ -151,15 +186,68 @@
     <p id="texto-ubicacion" style="margin-top: 10px; font-weight: bold; color: #333;"></p>
   </section>
 
+  <!-- SECCIÓN DESCARGA DE PDF: BREVE HISTORIA DEL VALLENATO -->
+  <section class="pdf-section" style="max-width: 900px; margin: 30px auto; padding: 25px; text-align: center; background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+    <h2>Breve historia del vallenato</h2>
+    <p style="margin-bottom: 20px; color: #555;">Haz clic en el botón para descargar el documento sobre la historia del vallenato en formato PDF:</p>
+
+    <a href="Breve Historia del Vallenato.pdf" download="Breve_Historia_del_Vallenato.pdf" style="display: inline-block; padding: 14px 28px; font-size: 16px; font-weight: bold; background: #28a745; color: white; text-decoration: none; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); transition: 0.3s;">
+      📄 Descargar Breve Historia del Vallenato (PDF)
+    </a>
+  </section>
+
+  <!-- SCRIPT DEL JUEGO POR CÓDIGO (JavaScript) -->
+  <script>
+    let numeroSecreto = Math.floor(Math.random() * 10) + 1;
+    let intentos = 0;
+
+    const inputNumero = document.getElementById('input-numero');
+    const btnProbar = document.getElementById('btn-probar');
+    const mensajeJuego = document.getElementById('mensaje-juego');
+    const btnReiniciar = document.getElementById('btn-reiniciar-juego');
+
+    btnProbar.addEventListener('click', () => {
+      const intentoUsuario = parseInt(inputNumero.value);
+
+      if (isNaN(intentoUsuario) || intentoUsuario < 1 || intentoUsuario > 10) {
+        mensajeJuego.style.color = "red";
+        mensajeJuego.textContent = "Por favor ingresa un número válido entre 1 y 10.";
+        return;
+      }
+
+      intentos++;
+
+      if (intentoUsuario === numeroSecreto) {
+        mensajeJuego.style.color = "green";
+        mensajeJuego.textContent = `🎉 ¡Correcto! Adivinaste la nota oculta en ${intentos} intento(s).`;
+        btnProbar.disabled = true;
+        btnReiniciar.style.display = "block";
+      } else if (intentoUsuario < numeroSecreto) {
+        mensajeJuego.style.color = "#d9534f";
+        mensajeJuego.textContent = "🎵 La nota afinada es MÁS ALTA. ¡Intenta de nuevo!";
+      } else {
+        mensajeJuego.style.color = "#d9534f";
+        mensajeJuego.textContent = "🎵 La nota afinada es MÁS BAJA. ¡Intenta de nuevo!";
+      }
+    });
+
+    btnReiniciar.addEventListener('click', () => {
+      numeroSecreto = Math.floor(Math.random() * 10) + 1;
+      intentos = 0;
+      inputNumero.value = '';
+      mensajeJuego.textContent = '';
+      btnProbar.disabled = false;
+      btnReiniciar.style.display = "none";
+    });
+  </script>
+
   <!-- SCRIPT DE CONTROL DE RADIO -->
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       const iframe = document.getElementById('emisora-iframe');
 
-      // Función para activar el reproductor al primer clic o toque en Edge
       const iniciarAudioAlClic = () => {
         if (iframe) {
-          // Forzar recarga con parámetro de reproducción activa
           iframe.src = "https://zeno.fm/player/la-vallenata-radio?autoplay=1";
         }
         window.removeEventListener('click', iniciarAudioAlClic);
@@ -171,14 +259,12 @@
     });
   </script>
 
-  <!-- SCRIPT DE MAPA Y GEOLOCALIZACIÓN DE NAVEGADOR -->
+  <!-- SCRIPT DE MAPA Y GEOLOCALIZACIÓN -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    // Coordenadas de la escuela (Ventura de la Vega 11, Madrid)
     const latEscuela = 40.41505;
     const lngEscuela = -3.69903;
 
-    // Inicializar el mapa centrado en la escuela
     const map = L.map('mapa').setView([latEscuela, lngEscuela], 15);
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -186,12 +272,10 @@
       attribution: '© OpenStreetMap'
     }).addTo(map);
 
-    // Marcador fijo de la escuela
     L.marker([latEscuela, lngEscuela]).addTo(map)
       .bindPopup('<b>Escuela de Acordeón Mario Torres</b><br>C/ Ventura de la Vega, 11')
       .openPopup();
 
-    // Geolocalización del navegador del usuario
     document.getElementById('btn-mi-ubicacion').addEventListener('click', () => {
       const texto = document.getElementById('texto-ubicacion');
 
@@ -205,12 +289,10 @@
 
             texto.innerHTML = `Tu posición actual: Latitud <strong>${latUser.toFixed(5)}</strong>, Longitud <strong>${lngUser.toFixed(5)}</strong>`;
 
-            // Marcar la posición del usuario en el mapa
             const userMarker = L.marker([latUser, lngUser]).addTo(map)
               .bindPopup('<b>¡Estás aquí!</b>')
               .openPopup();
 
-            // Centrar mapa incluyendo ambos puntos
             const bounds = L.latLngBounds([[latEscuela, lngEscuela], [latUser, lngUser]]);
             map.fitBounds(bounds, { padding: [50, 50] });
           },
